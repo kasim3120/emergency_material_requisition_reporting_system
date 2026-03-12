@@ -1,0 +1,24 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8003:8003"
+    environment:
+      DB_HOST: 192.168.20.99
+      DB_PORT: 5432
+      DB_NAME: emergency_material_requisition_reporting_system
+      DB_USER: postgres
+      DB_PASS: Aa1234
+      CORS_ORIGINS: "http://localhost,http://localhost:80,http://localhost:5177,http://192.168.20.22,http://192.168.20.22:80,http://192.168.20.22:5177,http://192.168.20.99,http://192.168.20.99:80"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://192.168.20.22:5177
+    ports:
+      - "5177:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
